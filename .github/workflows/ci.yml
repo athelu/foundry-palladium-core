@@ -1,0 +1,59 @@
+
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Locate system.json
+        id: manifest
+        shell: bash
+        run: |
+          set -e
+          CANDIDATES=(
+            "system.json"
+            "palladium-core/system.json"
+            "data/systems/palladium-core/system.json"
+            "data/systems/palldium-core/system.json"   # handles the current typo
+          )
+          FOUND=""
+          for p in "${CANDIDATES[@]}"; do
+            if [ -f "$p" ]; then
+              FOUND="$p"
+              break
+            fi
+          done
+          if [ -z "$FOUND" ]; then
+            echo "❌ system.json not found in any of: ${CANDIDATES[*]}"
+            exit 1
+          fi
+          echo "✅ Found manifest at: $FOUND"
+          echo "manifest=$FOUND" >> "$GITHUB_OUTPUT"
+
+      - name: Syntax check for .mjs files
+        shell: bash
+        run: |
+          set -e
+          files=$(find . -type f -name "*.mjs")
+          if [ -n "$files" ]; then
+            echo "$files" | xargs -n1 node --check
+          else
+            echo "No .mjs files found."
+          fi
+
+      - name: Validate manifest JSON keys (lightweight)
+        shell: bash
+        run: |
+          MANIFEST="${{ steps.manifest.outputs.manifest }}"
+          node -e 'const fs=require("fs");const j=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));
+          ["id","title","version","esmodules","styles"].forEach(k=>{if(!(k in j))throw new Error("Missing key: "+k)});
+          console.log("Manifest keys OK");' "$MANIFEST"
