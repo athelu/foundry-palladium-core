@@ -4,7 +4,7 @@
 # See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
 # Repo-wide owner
-* @athelu
+* @athelu @seanhook
 
 # Optional path-specific ownership examples (uncomment and adjust as needed)
 # /module/           @athelu
