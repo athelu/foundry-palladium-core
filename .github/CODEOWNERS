@@ -1,0 +1,13 @@
+
+# CODEOWNERS
+# This file tells GitHub who must review changes to specific paths.
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Repo-wide owner
+* @athelu
+
+# Optional path-specific ownership examples (uncomment and adjust as needed)
+# /module/           @athelu
+# /templates/        @athelu
+# /styles/           @athelu
+# /system.json       @athelu
