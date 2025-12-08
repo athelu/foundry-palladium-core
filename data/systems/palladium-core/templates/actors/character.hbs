@@ -1,0 +1,38 @@
+
+<!-- templates/actors/character.hbs -->
+<section class="sheet palladium">
+  <h2>{{actor.name}}</h2>
+  <div class="grid two">
+    <div>
+      <h3>Attributes</h3>
+      {{#each system.attributes as |attr key|}}
+        <label>{{key}}</label>
+        <input type="number" name="system.attributes.{{key}}.value" value="{{attr.value}}"/>
+      {{/each}}
+      <h3>Derived</h3>
+      <p>IQ Score: {{system.derived.iqScore}}</p>
+      <p>Run per minute: {{system.derived.runPerMinute}}</p>
+      <p>Carry: {{system.derived.carryCapacity}} | Lift: {{system.derived.liftCapacity}}</p>
+    </div>
+    <div>
+      <h3>Vitals</h3>
+      <p>HP: <input type="number" name="system.hp.value" value="{{system.hp.value}}"/> / {{system.hp.max}}</p>
+      <p>SDC: <input type="number" name="system.sdc.value" value="{{system.sdc.value}}"/> / {{system.sdc.max}}</p>
+      <h3>Combat</h3>
+      <p>Actions per round: {{system.combat.actionsPerRound}}</p>
+      <p>Strike {{system.combat.strike}} Parry {{system.combat.parry}} Dodge {{system.combat.dodge}}</p>
+      <p>RWI {{system.combat.rollWithImpact}} Pull {{system.combat.pullPunch}}</p>
+      <p>Critical (natural): {{#each system.combat.critical.range}}{{this}} {{/each}}</p>
+      <p>KO (natural): {{#each system.combat.knockout.range}}{{this}} {{/each}}</p>
+    </div>
+  </div>
+  <h3>Skills</h3>
+  <ul>
+    {{#each actor.items as |it|}}
+      {{#ifEquals it.type 'skill'}}
+        <li>{{it.name}} — Total: {{it.system.current}}% (Base {{it.system.base}} + Lvl×{{it.system.perLevel}} + Bonus {{it.system.bonus}})
+        </li>
+      {{/ifEquals}}
+    {{/each}}
+  </ul>
+</section>

@@ -1,0 +1,6 @@
+
+/* styles/palladium.css */
+.sheet.palladium { font-family: var(--font-primary, sans-serif); }
+.sheet.palladium .grid.two { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.sheet.palladium label { display:inline-block; width: 120px; }
+.item-sheet { font-family: var(--font-primary, sans-serif); }

@@ -1,0 +1,35 @@
+{
+  "id": "palladium-core",
+  "title": "Palladium Core",
+  "description": "A modular, IP-clean core system inspired by Palladium-style mechanics for Foundry Virtual Tabletop.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13.347",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Sean Hook",
+      "url": "https://foundryvtt.com",
+      "flags": {}
+    }
+  ],
+  "url": "https://example.com/palladium-core",
+  "manifest": "https://example.com/palladium-core/system.json",
+  "download": "https://example.com/palladium-core/palladium-core-0.1.0.zip",
+  "esmodules": [
+    "palladium.mjs"
+  ],
+  "styles": [
+    "styles/palladium.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [],
+  "socket": false
+}
