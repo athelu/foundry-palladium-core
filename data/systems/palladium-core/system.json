@@ -10,12 +10,12 @@
   "authors": [
     {
       "name": "Sean Hook",
-      "url": "https://foundryvtt.com",
+      "url": "https://athelu.com",
       "flags": {}
     }
   ],
-  "url": "https://example.com/palladium-core",
-  "manifest": "https://example.com/palladium-core/system.json",
+  "url": "https://github.com/athelu/foundry-palladium-core",
+  "manifest": "https://github.com/athelu/foundry-palladium-core/blob/main/data/systems/palladium-core/system.json",
   "download": "https://example.com/palladium-core/palladium-core-0.1.0.zip",
   "esmodules": [
     "palladium.mjs"
