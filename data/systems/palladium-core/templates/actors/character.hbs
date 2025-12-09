@@ -1,38 +1,38 @@
 
-<!-- templates/actors/character.hbs -->
-<section class="sheet palladium">
-  <h2>{{actor.name}}</h2>
-  <div class="grid two">
-    <div>
-      <h3>Attributes</h3>
-      {{#each system.attributes as |attr key|}}
-        <label>{{key}}</label>
-        <input type="number" name="system.attributes.{{key}}.value" value="{{attr.value}}"/>
-      {{/each}}
-      <h3>Derived</h3>
-      <p>IQ Score: {{system.derived.iqScore}}</p>
-      <p>Run per minute: {{system.derived.runPerMinute}}</p>
-      <p>Carry: {{system.derived.carryCapacity}} | Lift: {{system.derived.liftCapacity}}</p>
-    </div>
-    <div>
-      <h3>Vitals</h3>
-      <p>HP: <input type="number" name="system.hp.value" value="{{system.hp.value}}"/> / {{system.hp.max}}</p>
-      <p>SDC: <input type="number" name="system.sdc.value" value="{{system.sdc.value}}"/> / {{system.sdc.max}}</p>
-      <h3>Combat</h3>
-      <p>Actions per round: {{system.combat.actionsPerRound}}</p>
-      <p>Strike {{system.combat.strike}} Parry {{system.combat.parry}} Dodge {{system.combat.dodge}}</p>
-      <p>RWI {{system.combat.rollWithImpact}} Pull {{system.combat.pullPunch}}</p>
-      <p>Critical (natural): {{#each system.combat.critical.range}}{{this}} {{/each}}</p>
-      <p>KO (natural): {{#each system.combat.knockout.range}}{{this}} {{/each}}</p>
-    </div>
+<section class="palladium actor character">
+  <header class="sheet-header">
+    <h1>{{document.name}}</h1>
+  </header>
+  <nav class="tabs" data-group="main">
+    <a data-tab="stats">Stats</a>
+    <a data-tab="skills">Skills</a>
+    <a data-tab="combat">Combat</a>
+  </nav>
+
+<section class="tab" data-group="main" data-tab="stats">
+  <div class="grid">
+    {{!-- Attributes shown earlier --}}
+    <div>ME Save (Psionics): +{{bonuses.me.psionic}}</div>
+    <div>ME Save (Insanity): +{{bonuses.me.insanity}}</div>
+    <div>PP Bonuses: Strike +{{bonuses.pp.strike}}, Parry/Dodge +{{bonuses.pp.parryDodge}}</div>
+    <div>PS H2H Damage: +{{bonuses.ps.h2hDamage}}</div>
+    <div>PE Save vs Magic/Poison: +{{bonuses.pe.magicPoisonSave}}</div>
+    <div>PE vs Coma/Death: {{bonuses.pe.comaDeathPercent}}%</div>
+    <div>MA Trust/Intimidate: {{bonuses.ma.trustIntimidatePercent}}%</div>
+    <div>PB Charm/Impress: {{bonuses.pb.charmImpressPercent}}%</div>
   </div>
-  <h3>Skills</h3>
-  <ul>
-    {{#each actor.items as |it|}}
-      {{#ifEquals it.type 'skill'}}
-        <li>{{it.name}} — Total: {{it.system.current}}% (Base {{it.system.base}} + Lvl×{{it.system.perLevel}} + Bonus {{it.system.bonus}})
-        </li>
-      {{/ifEquals}}
-    {{/each}}
-  </ul>
+</section>
+
+  <section class="tab" data-group="main" data-tab="skills">
+    <ul class="skills">
+      {{#each skills}}
+        <li>
+          <span>{{name}}</span>
+          <button data-action="roll-skill" data-item-id{/each}}
+    </ul>
+  </section>
+
+  <section class="tab" data-group="main" data-tab="combat">
+    <p>Initiative → Strike → Parry/Dodge → Damage → Roll-with-impact → Apply</p>
+  </section>
 </section>
