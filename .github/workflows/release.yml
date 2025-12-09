@@ -1,0 +1,43 @@
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'   # e.g., v0.1.2
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write    # required to create a release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Derive version from tag
+        id: meta
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "zip=palladium-core-${TAG#v}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Create zip artifact (system-only)
+        run: |
+          ZIP="${{ steps.meta.outputs.zip }}"
+          # adjust include list if your system files live in a subfolder
+          zip -r "$ZIP" data/systems/palladium-core \
+            -x '*/node_modules/*' '*/.git/*' '*/.DS_Store'
+            .github \
+            -x '*/node_modules/*' '*/.git/*' '*/.DS_Store'
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Release ${{ steps.meta.outputs.tag }}
+          files: ${{ steps.meta.outputs.zip }}
+          draft: false
+          prerelease: false
