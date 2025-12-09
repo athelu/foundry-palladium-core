@@ -1,35 +1,25 @@
+
 {
   "id": "palladium-core",
-  "title": "Palladium Core",
-  "description": "A modular, IP-clean core system inspired by Palladium-style mechanics for Foundry Virtual Tabletop.",
-  "version": "0.1.0",
-  "compatibility": {
-    "minimum": "13.347",
-    "verified": "13"
-  },
-  "authors": [
-    {
-      "name": "Sean Hook",
-      "url": "https://athelu.com",
-      "flags": {}
-    }
-  ],
+  "title": "Palladium Core (Foundry VTT)",
+  "description": "IP-clean core mechanics for Palladium-style systems.",
+  "authors": [{ "name": "athelu" }],
   "url": "https://github.com/athelu/foundry-palladium-core",
-  "manifest": "https://github.com/athelu/foundry-palladium-core/blob/main/data/systems/palladium-core/system.json",
-  "download": "https://example.com/palladium-core/palladium-core-0.1.0.zip",
-  "esmodules": [
-    "palladium.mjs"
+  "license": "LICENSE.txt",
+  "version": "0.1.0",
+  "compatibility": { "minimum": "13", "verified": "13.341" },
+  "esmodules": ["palladium-core.mjs"],
+  "styles": ["less/styles.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "packs": [
+    { "label": "Templates - Skills", "type": "Item", "name": "templates-skills", "path": "packs/_templates/skills.db" },
+    { "label": "Templates - H2H",   "type": "Item", "name": "templates-h2h",   "path": "packs/_templates/h2h.db" }
   ],
-  "styles": [
-    "styles/palladium.css"
-  ],
-  "languages": [
-    {
-      "lang": "en",
-      "name": "English",
-      "path": "lang/en.json"
-    }
-  ],
-  "packs": [],
-  "socket": false
+  "manifest": "https://raw.githubusercontent.com/athelu/foundry-palladium-core/main/system.json",
+  "download": "https://github.com/athelu/foundry-palladium-core/releases/download/v0.1.0/palladium-core-0.1.0.zip",
+  "background": "icons/background.png",
+  "gridDistance": 5,
+  "gridUnits": "ft",
+  "primaryTokenAttribute": "hp",
+  "secondaryTokenAttribute": "sdc"
 }
